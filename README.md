@@ -125,10 +125,26 @@ The repository includes `vercel.json` to route browser navigation requests to `i
 
 Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the Vercel project environment variables, then deploy the project. Configure Supabase authentication redirect URLs for the deployed domain.
 
-## Author
+## Images
+
+<img width="1898" height="905" alt="image" src="https://github.com/user-attachments/assets/2a944c83-28cd-4112-9fae-00428b8f854c" />
+
+<img width="1907" height="910" alt="image" src="https://github.com/user-attachments/assets/1adc05ce-2380-4c98-b627-c7e282cee434" />
+
+<img width="1918" height="915" alt="image" src="https://github.com/user-attachments/assets/47a36353-9127-44eb-a0f6-d9c1cc9493df" />
+
+<img width="1902" height="915" alt="image" src="https://github.com/user-attachments/assets/e1a2827e-10d4-44d1-9c17-1b1ce2434526" />
+
+<img width="1918" height="912" alt="image" src="https://github.com/user-attachments/assets/1b81bb9e-4a7d-4bf9-b4a0-98390d0b5327" />
+
+<img width="1917" height="913" alt="image" src="https://github.com/user-attachments/assets/ed29b46d-b1a9-4976-8bee-dbb0b56ba56c" />
+
+<img width="1902" height="912" alt="image" src="https://github.com/user-attachments/assets/cd655e40-638e-4cea-9dfa-bc9df6e6f97e" />
+
+<img width="1918" height="908" alt="image" src="https://github.com/user-attachments/assets/572265d4-23d4-4c82-a6be-03bfb0520195" />
 
 Built by **Kumarsai Makthala**
 
 - [GitHub](https://github.com/kumarsai12383)
 - [LinkedIn](https://linkedin.com/in/kumarsai-makthala)
-- [Portfolio](https://kumarsai.dev)
+- [Portfolio](https://kumarsai.me)
