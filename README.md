@@ -1,315 +1,134 @@
-# 💸 ExpenseFlow
-
-ExpenseFlow is a modern expense management web application that helps users track their income, expenses, and overall financial health through an intuitive dashboard, interactive charts, and real-time analytics.
-
-Built using **React**, **Tailwind CSS**, and **Supabase**, ExpenseFlow provides a clean, responsive interface with secure authentication and cloud-based data storage.
-
----
-
-## 🚀 Live Demo
-
-> http://expense-flow-peach-seven.vercel.app
-
----
-
-
-
-# ✨ Features
-
-## Authentication
-
-- Secure Email & Password Authentication
-- Google OAuth Login
-- Protected Dashboard Routes
-- Persistent User Sessions
-
----
-
-## Dashboard
-
-- Total Income
-- Total Expenses
-- Current Balance
-- Total Transactions
-- Recent Transactions
-- Responsive Sidebar Navigation
-- Mobile Offcanvas Navigation
-
----
-
-## Expense Management
-
-- Add Expense
-- View Expenses
-- Edit Expense
-- Delete Expense
-- Categorize Expenses
-- Notes Support
-
----
-
-## Income Management
-
-- Add Income
-- View Income
-- Edit Income
-- Delete Income
-
----
-
-## Analytics
-
-- Expense Distribution (Pie Chart)
-- Monthly Expense Report (Bar Chart)
-- Daily Expense Trend (Line Chart)
-- Category-wise Analysis
-
----
-
-## Profile
-
-- User Information
-- Personal Details
-- Account Information
-
----
-
-## Settings
-
-- Theme Section (Ready for Future)
-- Currency Preference
-- Notifications
-- Security Information
-- Logout
-
----
-
-# 🛠 Tech Stack
-
-## Frontend
-
-- React
-- React Router DOM
-- Tailwind CSS
-- Chart.js
-- React ChartJS 2
-
-## Backend
-
-- Supabase
-
-## Authentication
-
-- Supabase Authentication
-- Google OAuth
-
-## Database
-
-- PostgreSQL (Supabase)
-
-## Deployment
-
-- Vercel
-
----
-
-# 📂 Folder Structure
-
-```
-src
-│
-├── assets
-│
-├── components
-│   ├── landingcomponents
-│   └── DashBoardComponents
-│
-├── context
-│
-├── pages
-│
-├── supaApi
-│
-├── utils
-│
-├── App.jsx
-└── main.jsx
-```
-
----
-
-# 📊 Database Schema
-
-## Expenses Table
-
-| Column | Type |
-|----------|--------|
-| id | int |
-| title | text |
-| amount | numeric |
-| category | text |
-| note | text |
-| user_id | uuid |
-| created_at | timestamptz |
-
----
-
-## Income Table
-
-| Column | Type |
-|----------|--------|
-| id | int |
-| title | text |
-| amount | numeric |
-| source | text |
-| note | text |
-| user_id | uuid |
-| created_at | timestamptz |
-
----
-
-# 🔒 Authentication Flow
-
-```
-User
-
-↓
-
-Login / Google OAuth
-
-↓
-
-Supabase Authentication
-
-↓
-
-Protected Route
-
-↓
-
-Dashboard
-```
-
----
-
-# 📈 Dashboard Overview
-
-The dashboard provides users with a quick overview of their financial status through:
-
-- Total Income
-- Total Expenses
-- Remaining Balance
-- Recent Transactions
-- Monthly Expense Report
-- Expense Distribution Chart
-
----
-
-# 🎯 Future Improvements
-
-- Dark / Light Theme
-- Export Transactions as PDF
-- Budget Planning
-- Savings Goals
-- Monthly Reports
-- Multi Currency Conversion
-- Email Notifications
-- Recurring Expenses
-- Search & Filters
-
----
-
-# ⚙ Installation
-
-Clone the repository
+# ExpenseFlow
+
+ExpenseFlow is a responsive personal finance dashboard for tracking income, expenses, profile details, and spending trends. It uses Supabase for authentication and data storage and provides protected, real-time views for each signed-in user.
+
+[Live Demo](http://expense-flow-peach-seven.vercel.app) · [Report an Issue](https://github.com/kumarsai12383/ExpenseFlow/issues)
+
+## Features
+
+- Email and password authentication
+- Google OAuth sign-in
+- Protected dashboard routes
+- Income and expense CRUD operations
+- Expense categories and notes
+- User profile management
+- Summary cards for income, expenses, balance, and transactions
+- Expense distribution and monthly trend analytics
+- Responsive desktop and mobile navigation
+- Supabase-backed, user-specific data access
+
+## Tech Stack
+
+| Area | Technology |
+| --- | --- |
+| Frontend | React 19, React Router, Vite |
+| Styling | Tailwind CSS, Bootstrap, Emotion |
+| Data and Authentication | Supabase |
+| Charts | Chart.js, React Chart.js 2, Recharts, MUI X Charts |
+| Deployment | Vercel |
+
+## Application Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Landing page |
+| `/auth` | Sign up and sign-in page |
+| `/app/dashboard` | Financial overview |
+| `/app/expenses` | Expense management |
+| `/app/income` | Income management |
+| `/app/analytics` | Charts and spending analysis |
+| `/app/profile` | Profile information |
+| `/app/settings` | Account preferences |
+| `/app/logout` | Sign-out page |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+- A Supabase project
+
+### Installation
 
 ```bash
-git clone https://github.com/yourusername/ExpenseFlow.git
-```
-
-Move into project
-
-```bash
+git clone https://github.com/kumarsai12383/ExpenseFlow.git
 cd ExpenseFlow
-```
-
-Install dependencies
-
-```bash
 npm install
 ```
 
-Run development server
+### Supabase Configuration
+
+Create a `.env.local` file in the project root:
+
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+The application expects the following Supabase tables:
+
+| Table | Primary fields |
+| --- | --- |
+| `expenses` | `id`, `title`, `amount`, `category`, `note`, `user_id`, `created_at` |
+| `Income` | `id`, `title`, `amount`, `user_id`, `created_at` |
+| `userDataTable` | `id`, `user_id`, `Full_Name`, `Phone`, `City`, `Gender`, `Dob`, `Occupation` |
+
+Enable email/password authentication in Supabase. For Google OAuth, enable the Google provider and add the deployed application URL as an allowed redirect URL.
+
+Configure Row Level Security so authenticated users can only read and modify rows where `user_id` matches `auth.uid()`. This is required to keep financial data isolated between users.
+
+### Run Locally
 
 ```bash
 npm run dev
 ```
 
----
+Open the local URL displayed by Vite, typically `http://localhost:5173`.
 
-# 🌍 Environment Variables
+## Available Scripts
 
-Create a `.env` file.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
 
-```env
-VITE_SUPABASE_URL=YOUR_SUPABASE_URL
+## Project Structure
 
-VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+```text
+src/
+├── assets/                 Static assets
+├── components/
+│   ├── DashBoardComponents/ Dashboard pages and UI sections
+│   └── landingcomponents/  Landing page components
+├── context/                React context providers
+├── pages/                  Top-level route layouts
+├── supaApi/                Supabase auth and data operations
+├── supaClient.js           Supabase client configuration
+├── App.jsx                 Route definitions
+└── main.jsx                Application entry point
 ```
 
----
+## Authentication Flow
 
-# 🚀 Deployment
+1. A user signs up or signs in through `/auth`.
+2. Supabase creates or restores the user session.
+3. `ProtectedRoute` verifies the authenticated session.
+4. Authorized users can access routes under `/app`.
+5. Google OAuth returns users to `/app/dashboard`.
 
-Deploy using Vercel.
+## Deployment
 
-Create a `vercel.json`
+The repository includes `vercel.json` to route browser navigation requests to `index.html`.
 
-```json
-{
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
-}
-```
+Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the Vercel project environment variables, then deploy the project. Configure Supabase authentication redirect URLs for the deployed domain.
 
-Update your Supabase OAuth Redirect URLs.
+## Author
 
----
+Built by **Kumarsai Makthala**
 
-# 📚 What I Learned
-
-- React Component Architecture
-- React Router Nested Routes
-- Context API
-- CRUD Operations
-- Supabase Authentication
-- Google OAuth
-- PostgreSQL Database
-- Chart.js Integration
-- Responsive Dashboard Design
-- State Management
-- Protected Routes
-- Local Storage
-- API Integration
-
----
-
-# 👨‍💻 Author
-
-**Kumarsai Makthala**
-
-GitHub: https://github.com/kumarsai12383
-
-LinkedIn: https://linkedin.com/in/kumarsai-makthala
-
-Portfolio: https://kumarsai.dev
-
----
-
-# ⭐ Support
-
-If you like this project, consider giving it a ⭐ on GitHub.
+- [GitHub](https://github.com/kumarsai12383)
+- [LinkedIn](https://linkedin.com/in/kumarsai-makthala)
+- [Portfolio](https://kumarsai.dev)
